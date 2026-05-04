@@ -735,9 +735,23 @@ function Contact() {
 
         <Reveal delay={0.15} className="lg:col-span-7">
           <form
-            action="mailto:goodman.african.safari@gmail.com"
-            method="post"
-            encType="text/plain"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              const subject = `Safari enquiry from ${f.get("name") || "a visitor"}`;
+              const body = [
+                `Name: ${f.get("name") || ""}`,
+                `Email: ${f.get("email") || ""}`,
+                `Travel dates: ${f.get("dates") || ""}`,
+                `Group size: ${f.get("group") || ""}`,
+                "",
+                "Message:",
+                f.get("message") || "",
+              ].join("\n");
+              window.location.href = `mailto:goodman.african.safari@gmail.com?subject=${encodeURIComponent(
+                subject
+              )}&body=${encodeURIComponent(body)}`;
+            }}
             className="bg-ironwood-800 border border-ironwood-700 p-8 lg:p-12 rounded-sm space-y-6"
           >
             <div className="grid md:grid-cols-2 gap-6">
