@@ -649,6 +649,39 @@ function Testimonials() {
 }
 
 function Contact() {
+  const [status, setStatus] = useState("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("submitting");
+    setErrorMsg("");
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.append("access_key", "e3c8638d-04db-4df0-b908-5fdf8fbae5b7");
+    data.append("subject", `Safari enquiry from ${data.get("name") || "a visitor"}`);
+    data.append("from_name", "Goodman African Safari website");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: data,
+      });
+      const json = await res.json();
+      if (json.success) {
+        setStatus("success");
+        form.reset();
+      } else {
+        setStatus("error");
+        setErrorMsg(json.message || "Something went wrong. Please try WhatsApp.");
+      }
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg("Couldn't reach the server. Please try WhatsApp or email Goodman directly.");
+    }
+  };
+
   return (
     <section id="contact" className="relative py-28 lg:py-40 bg-ironwood-900 text-bushveld-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-20">
@@ -734,79 +767,103 @@ function Contact() {
         </Reveal>
 
         <Reveal delay={0.15} className="lg:col-span-7">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const f = new FormData(e.currentTarget);
-              const subject = `Safari enquiry from ${f.get("name") || "a visitor"}`;
-              const body = [
-                `Name: ${f.get("name") || ""}`,
-                `Email: ${f.get("email") || ""}`,
-                `Travel dates: ${f.get("dates") || ""}`,
-                `Group size: ${f.get("group") || ""}`,
-                "",
-                "Message:",
-                f.get("message") || "",
-              ].join("\n");
-              window.location.href = `mailto:goodman.african.safari@gmail.com?subject=${encodeURIComponent(
-                subject
-              )}&body=${encodeURIComponent(body)}`;
-            }}
-            className="bg-ironwood-800 border border-ironwood-700 p-8 lg:p-12 rounded-sm space-y-6"
-          >
-            <div className="grid md:grid-cols-2 gap-6">
-              <Field label="Your name" name="name" placeholder="Jane Doe" />
-              <Field
-                label="Email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-              />
+          {status === "success" ? (
+            <div className="bg-ironwood-800 border border-savanna-300/40 p-8 lg:p-12 rounded-sm">
+              <div className="w-14 h-14 rounded-full bg-savanna-300/20 border border-savanna-300/40 flex items-center justify-center mb-6">
+                <Check size={26} className="text-savanna-200" />
+              </div>
+              <h3 className="font-display text-3xl text-bushveld-50">
+                Your enquiry is on its way.
+              </h3>
+              <p className="mt-4 text-bushveld-100/85 leading-relaxed">
+                Goodman will read it himself and reply personally — usually
+                within a few hours, sometimes from inside the park. Asante.
+              </p>
+              <button
+                onClick={() => setStatus("idle")}
+                className="mt-8 inline-flex items-center gap-2 text-savanna-200 text-sm font-medium border-t border-ironwood-700 pt-5"
+              >
+                Send another enquiry
+                <ArrowRight size={14} />
+              </button>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              <Field
-                label="Travel dates"
-                name="dates"
-                placeholder="e.g. 12–18 October"
-              />
-              <Field
-                label="Group size"
-                name="group"
-                placeholder="2 adults, 1 child"
-              />
-            </div>
-            <div>
-              <label className="block text-xs uppercase tracking-widest text-bushveld-300 mb-2">
-                What kind of safari are you imagining?
-              </label>
-              <textarea
-                name="message"
-                rows={5}
-                placeholder="A full day in Kruger, Big Five, photography focus…"
-                className="w-full bg-ironwood-900 border border-ironwood-700 focus:border-savanna-300 outline-none px-4 py-3 text-bushveld-50 placeholder:text-ironwood-400 rounded-sm transition-colors"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-savanna-300 text-ironwood-900 rounded-full font-medium hover:bg-savanna-200 transition-colors group"
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="bg-ironwood-800 border border-ironwood-700 p-8 lg:p-12 rounded-sm space-y-6"
             >
-              Send enquiry
-              <ArrowRight
-                size={18}
-                className="group-hover:translate-x-1 transition-transform"
+              <div className="grid md:grid-cols-2 gap-6">
+                <Field label="Your name" name="name" placeholder="Jane Doe" required />
+                <Field
+                  label="Email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                <Field
+                  label="Travel dates"
+                  name="dates"
+                  placeholder="e.g. 12–18 October"
+                />
+                <Field
+                  label="Group size"
+                  name="group"
+                  placeholder="2 adults, 1 child"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-bushveld-300 mb-2">
+                  What kind of safari are you imagining?
+                </label>
+                <textarea
+                  name="message"
+                  rows={5}
+                  placeholder="A full day in Kruger, Big Five, photography focus…"
+                  className="w-full bg-ironwood-900 border border-ironwood-700 focus:border-savanna-300 outline-none px-4 py-3 text-bushveld-50 placeholder:text-ironwood-400 rounded-sm transition-colors"
+                />
+              </div>
+
+              <input
+                type="checkbox"
+                name="botcheck"
+                tabIndex="-1"
+                autoComplete="off"
+                className="hidden"
               />
-            </button>
-            <p className="text-xs text-bushveld-300/70">
-              Goodman reads every message himself.
-            </p>
-          </form>
+
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-savanna-300 text-ironwood-900 rounded-full font-medium hover:bg-savanna-200 transition-colors group disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {status === "submitting" ? "Sending…" : "Send enquiry"}
+                {status !== "submitting" && (
+                  <ArrowRight
+                    size={18}
+                    className="group-hover:translate-x-1 transition-transform"
+                  />
+                )}
+              </button>
+
+              {status === "error" && (
+                <p className="text-sm text-red-300">{errorMsg}</p>
+              )}
+
+              <p className="text-xs text-bushveld-300/70">
+                Goodman reads every message himself.
+              </p>
+            </form>
+          )}
         </Reveal>
       </div>
     </section>
   );
 }
 
-function Field({ label, name, type = "text", placeholder }) {
+function Field({ label, name, type = "text", placeholder, required = false }) {
   return (
     <label className="block">
       <span className="block text-xs uppercase tracking-widest text-bushveld-300 mb-2">
@@ -816,6 +873,7 @@ function Field({ label, name, type = "text", placeholder }) {
         type={type}
         name={name}
         placeholder={placeholder}
+        required={required}
         className="w-full bg-ironwood-900 border border-ironwood-700 focus:border-savanna-300 outline-none px-4 py-3 text-bushveld-50 placeholder:text-ironwood-400 rounded-sm transition-colors"
       />
     </label>
