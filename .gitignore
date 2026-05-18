@@ -28,3 +28,6 @@ dist-ssr
 *Preview.html
 *Preview_files/
 
+# Raw source photos/videos — only the optimized copies in src/assets are committed
+/Photos/
+

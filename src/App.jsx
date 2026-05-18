@@ -1,6 +1,20 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import logoUrl from "./assets/brand/logo.jpg";
+
+// Goodman's own photography
+import krugerElephants from "./assets/photos/kruger-elephants.jpg";
+import krugerGamedrive from "./assets/photos/kruger-gamedrive.jpg";
+import panoramaCanyon from "./assets/photos/panorama-canyon.jpg";
+import villageTourImg from "./assets/photos/village-tour.jpg";
+import guest1 from "./assets/photos/guest-1.jpg";
+import guest2 from "./assets/photos/guest-2.jpg";
+import guest3 from "./assets/photos/guest-3.jpg";
+import guest4 from "./assets/photos/guest-4.jpg";
+import guest5 from "./assets/photos/guest-5.jpg";
+import guest6 from "./assets/photos/guest-6.jpg";
+import guest7 from "./assets/photos/guest-7.jpg";
+import guest8 from "./assets/photos/guest-8.jpg";
 import {
   Menu,
   X,
@@ -46,8 +60,7 @@ const TOURS = [
     blurb:
       "A sunrise-to-sunset journey through the heart of Kruger National Park. We follow the herds, read the tracks and find the Big Five at their most active.",
     includes: ["Park fees", "Hot breakfast & lunch", "Hotel pickup"],
-    image:
-      "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80",
+    image: krugerElephants,
   },
   {
     icon: Compass,
@@ -57,8 +70,7 @@ const TOURS = [
     blurb:
       "A focused morning or afternoon drive through the central Kruger plains. Ideal for first-timers or families with limited time.",
     includes: ["Park fees", "Refreshments", "Local pickup"],
-    image:
-      "https://images.unsplash.com/photo-1547970810-dc1eac37d174?auto=format&fit=crop&w=1400&q=80",
+    image: krugerGamedrive,
   },
   {
     icon: Ship,
@@ -79,8 +91,7 @@ const TOURS = [
     blurb:
       "God's Window, Blyde River Canyon, Bourke's Luck Potholes and the Three Rondavels. A full day along the most cinematic stretch of road in South Africa.",
     includes: ["All entry fees", "Lunch stop", "Hotel pickup"],
-    image:
-      "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=80",
+    image: panoramaCanyon,
   },
   {
     icon: Binoculars,
@@ -134,8 +145,7 @@ const TOURS = [
     blurb:
       "A respectful visit into a local community — meet a traditional healer, spend time at a village preschool, and share a story or two over tea.",
     includes: ["Healer visit", "Preschool visit", "Local guide"],
-    image:
-      "https://images.unsplash.com/photo-1489493512598-d08130f49bea?auto=format&fit=crop&w=1400&q=80",
+    image: villageTourImg,
   },
   {
     icon: Car,
@@ -151,32 +161,14 @@ const TOURS = [
 ];
 
 const GALLERY = [
-  {
-    src: "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1200&q=80",
-    alt: "Lion resting in tall grass",
-    span: "row-span-2",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=1200&q=80",
-    alt: "Elephant herd at dusk",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1503656142023-618e7d1f435a?auto=format&fit=crop&w=1200&q=80",
-    alt: "Giraffe against acacia trees",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1612977885179-237dba4a2715?auto=format&fit=crop&w=1200&q=80",
-    alt: "Leopard on a tree branch",
-    span: "row-span-2",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=1200&q=80",
-    alt: "Zebras on the savanna",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1200&q=80",
-    alt: "African sunset over the bushveld",
-  },
+  { src: guest1, alt: "Goodman's guests at sunset after a Kruger game drive" },
+  { src: guest2, alt: "A guest group beside the safari vehicle" },
+  { src: guest3, alt: "A large guest group ready for the day's safari" },
+  { src: guest4, alt: "A family on safari with Goodman" },
+  { src: guest5, alt: "Guests celebrating at sunset by the safari vehicles" },
+  { src: guest6, alt: "Guests taking in the Blyde River Canyon viewpoint" },
+  { src: guest7, alt: "Guests meeting the community on a village tour" },
+  { src: guest8, alt: "Guests visiting the village preschool" },
 ];
 
 const TESTIMONIALS = [
@@ -569,11 +561,15 @@ function Gallery() {
     <section id="gallery" className="relative py-28 lg:py-40 bg-bushveld-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <Reveal className="max-w-3xl mb-14">
-          <SectionLabel>From the field</SectionLabel>
+          <SectionLabel>Our guests</SectionLabel>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-ironwood-900 mt-5 leading-[1.05] text-balance">
-            Moments from{" "}
-            <span className="italic font-light text-bushveld-700">recent drives.</span>
+            The faces who came{" "}
+            <span className="italic font-light text-bushveld-700">and never forgot.</span>
           </h2>
+          <p className="mt-6 text-ironwood-700 text-lg leading-relaxed">
+            Real guests, on real safaris with Goodman — from Kruger sunsets to
+            the canyon viewpoints and the warmth of a village welcome.
+          </p>
         </Reveal>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[180px] md:auto-rows-[230px] gap-3 md:gap-5">
@@ -581,11 +577,12 @@ function Gallery() {
             <Reveal
               key={i}
               delay={i * 0.05}
-              className={`overflow-hidden rounded-sm ${g.span ?? ""}`}
+              className="overflow-hidden rounded-sm"
             >
               <img
                 src={g.src}
                 alt={g.alt}
+                loading="lazy"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </Reveal>
