@@ -965,6 +965,36 @@ function Footer() {
   );
 }
 
+/* ---------- WhatsApp floating button ---------- */
+
+function WhatsAppButton() {
+  const message = encodeURIComponent(
+    "Hi Goodman, I'd like to enquire about a safari."
+  );
+  return (
+    <a
+      href={`https://wa.me/27763581921?text=${message}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contact Goodman on WhatsApp"
+      className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 group inline-flex items-center gap-3 pl-4 pr-5 py-3 bg-[#25D366] hover:bg-[#1ebe5b] text-white rounded-full shadow-xl shadow-ironwood-900/30 hover:shadow-2xl hover:shadow-ironwood-900/40 transition-all duration-300 hover:-translate-y-0.5"
+    >
+      <svg
+        viewBox="0 0 32 32"
+        width="26"
+        height="26"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M16.001 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.252.59 4.45 1.71 6.39L3.2 28.8l6.564-1.71a12.74 12.74 0 0 0 6.237 1.61h.005c7.07 0 12.8-5.73 12.8-12.8 0-3.42-1.33-6.63-3.75-9.05A12.704 12.704 0 0 0 16.001 3.2zm0 23.355h-.004a10.6 10.6 0 0 1-5.402-1.48l-.388-.23-4.026 1.05 1.072-3.92-.252-.402a10.59 10.59 0 0 1-1.623-5.673c0-5.852 4.77-10.621 10.624-10.621 2.836 0 5.502 1.105 7.507 3.112a10.55 10.55 0 0 1 3.107 7.514c0 5.852-4.77 10.65-10.615 10.65zm5.825-7.97c-.32-.16-1.89-.93-2.183-1.036-.293-.107-.506-.16-.72.16-.213.32-.826 1.036-1.012 1.25-.187.213-.373.24-.693.08-.32-.16-1.347-.497-2.566-1.583-.948-.846-1.589-1.89-1.775-2.21-.187-.32-.02-.493.14-.652.143-.143.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.72-1.733-.986-2.373-.26-.624-.524-.54-.72-.55-.187-.01-.4-.012-.613-.012a1.176 1.176 0 0 0-.853.4c-.293.32-1.12 1.094-1.12 2.667 0 1.573 1.146 3.094 1.306 3.307.16.213 2.253 3.44 5.46 4.823.763.33 1.358.527 1.822.674.766.243 1.463.21 2.014.127.614-.092 1.89-.773 2.157-1.52.266-.747.266-1.387.187-1.52-.08-.133-.293-.213-.613-.373z" />
+      </svg>
+      <span className="text-sm font-medium tracking-wide hidden sm:inline">
+        Chat on WhatsApp
+      </span>
+    </a>
+  );
+}
+
 /* ---------- Page ---------- */
 
 export default function App() {
@@ -978,6 +1008,7 @@ export default function App() {
       <Testimonials />
       <Contact />
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }
